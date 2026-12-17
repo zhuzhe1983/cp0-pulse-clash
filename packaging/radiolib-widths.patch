@@ -1,0 +1,120 @@
+--- a/Module.cpp
++++ b/Module.cpp
+@@ -124,12 +124,15 @@
+   if(!this->spiConfig.stream) {
+     SPItransfer(this->spiConfig.cmds[RADIOLIB_MODULE_SPI_COMMAND_READ], reg, NULL, inBytes, numBytes);
+   } else {
+-    uint8_t cmd[6];
++    if(spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD] > 16 || spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_ADDR] > 32) return;
++    uint8_t cmd[6] = {};
+     uint8_t* cmdPtr = cmd;
+-    for(int8_t i = (int8_t)this->spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD]/8 - 1; i >= 0; i--) {
++    for(int i = 1; i >= 0; --i) {
++      if (i >= int(spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD])/8) continue;
+       *(cmdPtr++) = (this->spiConfig.cmds[RADIOLIB_MODULE_SPI_COMMAND_READ] >> 8*i) & 0xFF;
+     }
+-    for(int8_t i = (int8_t)((this->spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_ADDR]/8) - 1); i >= 0; i--) {
++    for(int i = 3; i >= 0; --i) {
++      if (i >= int(spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_ADDR])/8) continue;
+       *(cmdPtr++) = (reg >> 8*i) & 0xFF;
+     }
+     SPItransferStream(cmd, this->spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD]/8 + this->spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_ADDR]/8, false, NULL, inBytes, numBytes, true);
+@@ -141,12 +144,15 @@
+   if(!spiConfig.stream) {
+     SPItransfer(this->spiConfig.cmds[RADIOLIB_MODULE_SPI_COMMAND_READ], reg, NULL, &resp, 1);
+   } else {
+-    uint8_t cmd[6];
++    if(spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD] > 16 || spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_ADDR] > 32) return 0;
++    uint8_t cmd[6] = {};
+     uint8_t* cmdPtr = cmd;
+-    for(int8_t i = (int8_t)this->spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD]/8 - 1; i >= 0; i--) {
++    for(int i = 1; i >= 0; --i) {
++      if (i >= int(spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD])/8) continue;
+       *(cmdPtr++) = (this->spiConfig.cmds[RADIOLIB_MODULE_SPI_COMMAND_READ] >> 8*i) & 0xFF;
+     }
+-    for(int8_t i = (int8_t)((this->spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_ADDR]/8) - 1); i >= 0; i--) {
++    for(int i = 3; i >= 0; --i) {
++      if (i >= int(spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_ADDR])/8) continue;
+       *(cmdPtr++) = (reg >> 8*i) & 0xFF;
+     }
+     SPItransferStream(cmd, this->spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD]/8 + this->spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_ADDR]/8, false, NULL, &resp, 1, true);
+@@ -158,12 +164,15 @@
+   if(!spiConfig.stream) {
+     SPItransfer(spiConfig.cmds[RADIOLIB_MODULE_SPI_COMMAND_WRITE], reg, data, NULL, numBytes);
+   } else {
+-    uint8_t cmd[6];
++    if(spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD] > 16 || spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_ADDR] > 32) return;
++    uint8_t cmd[6] = {};
+     uint8_t* cmdPtr = cmd;
+-    for(int8_t i = (int8_t)this->spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD]/8 - 1; i >= 0; i--) {
++    for(int i = 1; i >= 0; --i) {
++      if (i >= int(spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD])/8) continue;
+       *(cmdPtr++) = (this->spiConfig.cmds[RADIOLIB_MODULE_SPI_COMMAND_WRITE] >> 8*i) & 0xFF;
+     }
+-    for(int8_t i = (int8_t)((this->spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_ADDR]/8) - 1); i >= 0; i--) {
++    for(int i = 3; i >= 0; --i) {
++      if (i >= int(spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_ADDR])/8) continue;
+       *(cmdPtr++) = (reg >> 8*i) & 0xFF;
+     }
+     SPItransferStream(cmd, this->spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD]/8 + this->spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_ADDR]/8, true, data, NULL, numBytes, true);
+@@ -174,12 +183,15 @@
+   if(!spiConfig.stream) {
+     SPItransfer(spiConfig.cmds[RADIOLIB_MODULE_SPI_COMMAND_WRITE], reg, &data, NULL, 1);
+   } else {
+-    uint8_t cmd[6];
++    if(spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD] > 16 || spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_ADDR] > 32) return;
++    uint8_t cmd[6] = {};
+     uint8_t* cmdPtr = cmd;
+-    for(int8_t i = (int8_t)this->spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD]/8 - 1; i >= 0; i--) {
++    for(int i = 1; i >= 0; --i) {
++      if (i >= int(spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD])/8) continue;
+       *(cmdPtr++) = (this->spiConfig.cmds[RADIOLIB_MODULE_SPI_COMMAND_WRITE] >> 8*i) & 0xFF;
+     }
+-    for(int8_t i = (int8_t)((this->spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_ADDR]/8) - 1); i >= 0; i--) {
++    for(int i = 3; i >= 0; --i) {
++      if (i >= int(spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_ADDR])/8) continue;
+       *(cmdPtr++) = (reg >> 8*i) & 0xFF;
+     }
+     SPItransferStream(cmd, this->spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD]/8 + this->spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_ADDR]/8, true, &data, NULL, 1, true);
+@@ -249,9 +261,11 @@
+ }
+ 
+ int16_t Module::SPIreadStream(uint16_t cmd, uint8_t* data, size_t numBytes, bool waitForGpio, bool verify) {
+-  uint8_t cmdBuf[2];
++  if(spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD] > 16) return RADIOLIB_ERR_UNKNOWN;
++  uint8_t cmdBuf[2] = {};
+   uint8_t* cmdPtr = cmdBuf;
+-  for(int8_t i = (int8_t)this->spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD]/8 - 1; i >= 0; i--) {
++  for(int i = 1; i >= 0; --i) {
++      if (i >= int(spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD])/8) continue;
+     *(cmdPtr++) = (cmd >> 8*i) & 0xFF;
+   }
+   return(this->SPIreadStream(cmdBuf, this->spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD]/8, data, numBytes, waitForGpio, verify));
+@@ -277,9 +291,11 @@
+ }
+ 
+ int16_t Module::SPIwriteStream(uint16_t cmd, const uint8_t* data, size_t numBytes, bool waitForGpio, bool verify) {
+-  uint8_t cmdBuf[2];
++  if(spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD] > 16) return RADIOLIB_ERR_UNKNOWN;
++  uint8_t cmdBuf[2] = {};
+   uint8_t* cmdPtr = cmdBuf;
+-  for(int8_t i = (int8_t)this->spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD]/8 - 1; i >= 0; i--) {
++  for(int i = 1; i >= 0; --i) {
++      if (i >= int(spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD])/8) continue;
+     *(cmdPtr++) = (cmd >> 8*i) & 0xFF;
+   }
+   return(this->SPIwriteStream(cmdBuf, this->spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD]/8, data, numBytes, waitForGpio, verify));
+@@ -310,9 +326,11 @@
+   #if RADIOLIB_SPI_PARANOID
+   // get the status
+   uint8_t spiStatus = 0;
+-  uint8_t cmdBuf[2];
++  if(spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD] > 16) return RADIOLIB_ERR_UNKNOWN;
++  uint8_t cmdBuf[2] = {};
+   uint8_t* cmdPtr = cmdBuf;
+-  for(int8_t i = (int8_t)this->spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD]/8 - 1; i >= 0; i--) {
++  for(int i = 1; i >= 0; --i) {
++      if (i >= int(spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD])/8) continue;
+     *(cmdPtr++) = ( this->spiConfig.cmds[RADIOLIB_MODULE_SPI_COMMAND_STATUS] >> 8*i) & 0xFF;
+   }
+   state = this->SPItransferStream(cmdBuf, this->spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD]/8, false, NULL, &spiStatus, 1, true);

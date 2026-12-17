@@ -1,0 +1,13 @@
+Package: pulse-clash
+Version: 0.1.0-m5stack1
+Architecture: arm64
+Maintainer: Zhu Zhe <1917345+zhuzhe1983@users.noreply.github.com>
+Section: APPLaunch
+Priority: optional
+Depends: libc6 (>= 2.34), libstdc++6 (>= 12), libgcc-s1, libfreetype6, libpng16-16t64 | libpng16-16, libwebp7, fonts-dejavu-core, fonts-noto-cjk
+Description: PULSE turn-based card battles for CardputerZero
+ Play against the CPU, pass the keyboard, or pair two handhelds.
+ Includes device cards and tactics from PULSE Web, a deck builder,
+ a bilingual field guide and offline solo saves. Optional Cap CC1101
+ enables NFC game cards and Sub-GHz play. Cap LoRa-1262 supports
+ a separate LoRa transport.

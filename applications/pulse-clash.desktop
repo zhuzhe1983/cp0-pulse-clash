@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=PULSE
+Comment=Pulse Clash · 脉冲对决
+Exec=bin/pulse-clash
+Terminal=false
+Icon=share/images/pulse-clash.png
+Type=Application
